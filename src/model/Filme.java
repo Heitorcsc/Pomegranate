@@ -6,6 +6,13 @@ public class Filme {
     private String sinopse;
     private float valor;
 
+    public Filme(String tituloDoFilme,String duracao,String sinopse, float valor){
+        this.tituloDoFilme = tituloDoFilme;
+        this.duracao = duracao;
+        this.sinopse = sinopse;
+        this.valor = valor;
+    }
+
     public String getTituloDoFilme(){
         return tituloDoFilme;
     }
