@@ -89,9 +89,9 @@ public class Bilhete {
     @Override
     public String toString(){
         return "Bilhete | Filme: " + filme.getNome() +
-        " | Sala " + sala.getNome() +
-        " | Cadeira " + cadeiraComprada +
-        " | Valor " + valor;
+        " | Sala | " + sala.getNome() +
+        " | Cadeira | " + cadeiraComprada +
+        " | Valor | " + valor;
     }
 }
 

@@ -1,5 +1,4 @@
 package model;
-
 import service.Compra;
 
 public class Usuario {
@@ -118,4 +117,11 @@ public class Usuario {
         this.codigoVerificadorCartao = codigoVerificadorCartao;
     }
 
+    @Override
+    public String toString(){
+        return "Usuário: " + user +
+        " | Cpf: " + cpf +
+        " | Email : " + email +
+        " | Idade: " + idade;
+    }
 }

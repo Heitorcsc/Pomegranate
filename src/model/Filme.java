@@ -55,9 +55,9 @@ public class Filme {
     @Override
     public String toString(){
         return "Filme: " + nome +
-        "| Duração " + duracao + "min" +
-        "| Valor: R$" + valor +
-        "| Sinope: " + sinopse;
+        " | Duração: " + duracao + "min" +
+        " | Valor: R$" + valor +
+        " | Sinope: " + sinopse;
     }
 }
 

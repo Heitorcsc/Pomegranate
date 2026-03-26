@@ -1,5 +1,8 @@
 package exception;
 
-public class CadeiraOculpadaException {
+public class CadeiraOculpadaException extends Exception { 
     
+    public CadeiraOculpadaException(String message){
+        super(message);
+    }
 }

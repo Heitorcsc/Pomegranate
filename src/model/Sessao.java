@@ -1,7 +1,8 @@
 package model;
+import exception.CadeiraOculpadaException;
 
 public class Sessao {
-    private Filme filme; // Agora usa a classe Filme em vez de String
+    private Filme filme;
     private String horario;
     private boolean[][] cadeiras;
 
@@ -18,18 +19,44 @@ public class Sessao {
     private void inicializarCadeiras() {
         for (int i = 0; i < LINHAS; i++) {
             for (int j = 0; j < COLUNAS; j++) {
-                this.cadeiras[i][j] = true;
+                cadeiras[i][j] = true;
             }
         }
     }
 
-    // Getters e Setters (Padrão exigido na imagem 1)
-    public Filme getFilme() { return filme; }
-    public void setFilme(Filme filme) { this.filme = filme; }
+    public boolean reservarCadeira(int linha, int coluna) throws CadeiraOculpadaException {
+    if (cadeiras[linha][coluna]) {
+        cadeiras[linha][coluna] = false;
+        return true;
+    } else {
+        throw new CadeiraOculpadaException("Cadeira já ocupada!");
+    }
+}
 
-    public String getHorario() { return horario; }
-    public void setHorario(String horario) { this.horario = horario; }
+    public Filme getFilme() {
+        return filme;
+    }
+    public void setFilme(Filme filme){
+        this.filme = filme;
+    }
 
-    public boolean[][] getCadeiras() { return cadeiras; }
-    public void setCadeiras(boolean[][] cadeiras) { this.cadeiras = cadeiras; }
+    public String getHorario() {
+        return horario;
+    }
+    public void setHorario(String horario) {
+        this.horario = horario;
+    }
+
+    public boolean[][] getCadeiras() {
+        return cadeiras;
+    }
+    public void setCadeiras(boolean[][] cadeiras) {
+        this.cadeiras = cadeiras;
+    }
+
+    @Override
+    public String toString() {
+        return "Sessão | Filme: " + filme.getNome() +
+                " | Horário: " + horario;
+    }
 }

@@ -35,4 +35,10 @@ public class Sala {
 
     public Sessao[] getGradeSessoes() { return gradeSessoes; }
     public void setGradeSessoes(Sessao[] gradeSessoes) { this.gradeSessoes = gradeSessoes; }
+    
+    @Override
+    public String toString(){
+        return "Sala: " + nome +
+        " | Sessões ativas: " + listarSessoesAtivas().size();
+    }
 }
