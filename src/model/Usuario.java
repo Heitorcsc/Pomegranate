@@ -1,5 +1,7 @@
 package model;
 
+import service.Compra;
+
 public class Usuario {
     
     
@@ -58,6 +60,62 @@ public class Usuario {
 
     public String getSenha() {
         return senha;
+    }
+
+    public void setSenha(String senha) {
+    if (senha != null && senha.length() >= 6) {
+        this.senha = senha;
+    } else {
+        System.out.println("Senha deve ter no mínimo 6 caracteres");
+    }
+}
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public void setIdade(int idade) {
+        this.idade = idade;
+    }
+
+    public char getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(char sexo) {
+        this.sexo = sexo;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getNomeCartao() {
+        return nomeCartao;
+    }
+
+    public void setNomeCartao(String nomeCartao) {
+        this.nomeCartao = nomeCartao;
+    }
+
+    public String getNumeroCartao() {
+        return numeroCartao;
+    }
+
+    public void setNumeroCartao(String numeroCartao) {
+        this.numeroCartao = numeroCartao;
+    }
+
+    public String getCodigoVerificadorCartao() {
+        return codigoVerificadorCartao;
+    }
+
+    public void setCodigoVerificadorCartao(String codigoVerificadorCartao) {
+        this.codigoVerificadorCartao = codigoVerificadorCartao;
     }
 
 }
