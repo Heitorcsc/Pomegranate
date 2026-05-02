@@ -11,21 +11,21 @@ public class Bilhete {
     private Filme filme;
     private double valor;
     private String cadeiraComprada;
-    private Salas tipoSala;
+    //private Salas tipoSala;
 
-    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme, Salas tipoSala, String cadeiraComprada) {
+    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme,  String cadeiraComprada) {
         this.user = user;
         this.cpf = cpf;
         this.sala = sala;
         this.sessao = sessao;
         this.filme = filme;
-        this.tipoSala = tipoSala;
+        //this.tipoSala = tipoSala;
         this.cadeiraComprada = cadeiraComprada;
         this.valor = 0;
     }
 
     // Calcula o valor baseado na idade do usuário e no multiplicador da sala
-    public void calcularValor() {
+    /*public void calcularValor() {
         double valorBase = filme.getValor();
         int idade = user.getIdade();
 
@@ -36,39 +36,72 @@ public class Bilhete {
 
         // Aplica o multiplicador do tipo de sala
         this.valor = valorBase * tipoSala.getMultiplicador();
+    }*/
+
+   
+
+    
+
+    public Usuario getUser() {
+        return user;
     }
 
-    // --- Getters e Setters ---
+    public void setUser(Usuario user) {
+        this.user = user;
+    }
 
-    public Usuario getUser() { return user; }
-    public void setUser(Usuario user) { this.user = user; }
+    public String getCpf() {
+        if (cpf.length()!=11) {
+            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
+        }
+        else{
+            return cpf;
 
-    public String getCpf() { return cpf; }
-    public void setCpf(String cpf) { this.cpf = cpf; }
-
-    public Sala getSala() { return sala; }
-    public void setSala(Sala sala) { this.sala = sala; }
-
-    public Sessao getSessao() { return sessao; }
-    public void setSessao(Sessao sessao) { this.sessao = sessao; }
-
-    public Filme getFilme() { return filme; }
-    public void setFilme(Filme filme) { this.filme = filme; }
-
-    public double getValor() { return valor; }
-    public void setValor(double valor) {
-        if (valor >= 0) {
-            this.valor = valor;
-        } else {
-            System.out.println("O valor não pode ser negativo.");
         }
     }
 
-    public String getCadeiraComprada() { return cadeiraComprada; }
-    public void setCadeiraComprada(String cadeiraComprada) { this.cadeiraComprada = cadeiraComprada; }
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
 
-    public Salas getTipoSala() { return tipoSala; }
-    public void setTipoSala(Salas tipoSala) { this.tipoSala = tipoSala; }
+    public Sala getSala() {
+        return sala;
+    }
+
+    public void setSala(Sala sala) {
+        this.sala = sala;
+    }
+
+    public Sessao getSessao() {
+        return sessao;
+    }
+
+    public void setSessao(Sessao sessao) {
+        this.sessao = sessao;
+    }
+
+    public Filme getFilme() {
+        return filme;
+    }
+
+    public void setFilme(Filme filme) {
+        this.filme = filme;
+    }
+
+    public double getValor() {
+        if (valor>0){
+            throw new IllegalArgumentException("o valor deve ser maior que 0!");
+        }
+        else{
+        return valor;
+    }
+    }
+
+    public void setValor(double valor) {
+        this.valor = valor;
+    }
+
+     
 
     @Override
     public String toString() {
@@ -77,5 +110,13 @@ public class Bilhete {
                " | Tipo: " + tipoSala.getTipo() +
                " | Cadeira: " + cadeiraComprada +
                " | Valor: R$" + String.format("%.2f", valor);
+    }
+
+    public String getCadeiraComprada() {
+        return cadeiraComprada;
+    }
+
+    public void setCadeiraComprada(String cadeiraComprada) {
+        this.cadeiraComprada = cadeiraComprada;
     }
 }
