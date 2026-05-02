@@ -1,8 +1,9 @@
 package model;
 
+import enums.Salas;
+
 public class Bilhete {
 
-    
     private Usuario user;
     private String cpf;
     private Sala sala;
@@ -10,90 +11,71 @@ public class Bilhete {
     private Filme filme;
     private double valor;
     private String cadeiraComprada;
+    private Salas tipoSala;
 
-
-    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme, double valor, String cadeiraComprada) {
+    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme, Salas tipoSala, String cadeiraComprada) {
         this.user = user;
         this.cpf = cpf;
         this.sala = sala;
         this.sessao = sessao;
         this.filme = filme;
-        this.valor = valor;
+        this.tipoSala = tipoSala;
         this.cadeiraComprada = cadeiraComprada;
+        this.valor = 0;
     }
 
-    public Usuario getUser() {
-    return user;
-}
+    // Calcula o valor baseado na idade do usuário e no multiplicador da sala
+    public void calcularValor() {
+        double valorBase = filme.getValor();
+        int idade = user.getIdade();
 
-    public void setUser(Usuario user) {
-        this.user = user;
-}
+        // Meia-entrada: menores de 18 ou maiores de 60
+        if (idade < 18 || idade >= 60) {
+            valorBase = valorBase / 2;
+        }
 
-    public  String getCpf(){
-        return cpf;
-    }
-    public void setCpf(String cpf){
-        this.cpf = cpf;
-    }
-    public Sala getSala() {
-        return sala;
-    }
-    public void setSala(Sala sala){
-        this.sala = sala;
-    }
-    public Sessao getSessao() {
-        return sessao;
+        // Aplica o multiplicador do tipo de sala
+        this.valor = valorBase * tipoSala.getMultiplicador();
     }
 
-    public void setSessao(Sessao sessao) {
-        this.sessao = sessao;
-    }
+    // --- Getters e Setters ---
 
-    public Filme getFilme() {
-        return filme;
-    }
+    public Usuario getUser() { return user; }
+    public void setUser(Usuario user) { this.user = user; }
 
-    public void setFilme(Filme filme) {
-        this.filme = filme;
-    }
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
 
-    public double getValor() {
-        return valor;
-    }
+    public Sala getSala() { return sala; }
+    public void setSala(Sala sala) { this.sala = sala; }
 
+    public Sessao getSessao() { return sessao; }
+    public void setSessao(Sessao sessao) { this.sessao = sessao; }
+
+    public Filme getFilme() { return filme; }
+    public void setFilme(Filme filme) { this.filme = filme; }
+
+    public double getValor() { return valor; }
     public void setValor(double valor) {
-        if(valor >= 0) {
+        if (valor >= 0) {
             this.valor = valor;
-        } else{
-            System.out.println("O valor não pode ser negativo");
+        } else {
+            System.out.println("O valor não pode ser negativo.");
         }
     }
 
-    public String getCadeiraComprada() {
-        return cadeiraComprada;
-    }
+    public String getCadeiraComprada() { return cadeiraComprada; }
+    public void setCadeiraComprada(String cadeiraComprada) { this.cadeiraComprada = cadeiraComprada; }
 
-    public void setCadeiraComprada(String cadeiraComprada) {
-        this.cadeiraComprada = cadeiraComprada;
-    }
+    public Salas getTipoSala() { return tipoSala; }
+    public void setTipoSala(Salas tipoSala) { this.tipoSala = tipoSala; }
 
-    public void calcularValor() {
-    int idade = user.getIdade();
-    if (idade < 18 || idade >= 60) {
-        this.valor = filme.getValor() / 2;
-    } else {
-        this.valor = filme.getValor();
-    }
-}
     @Override
-    public String toString(){
+    public String toString() {
         return "Bilhete | Filme: " + filme.getNome() +
-        " | Sala | " + sala.getNome() +
-        " | Cadeira | " + cadeiraComprada +
-        " | Valor | " + valor;
+               " | Sala: " + sala.getNome() +
+               " | Tipo: " + tipoSala.getTipo() +
+               " | Cadeira: " + cadeiraComprada +
+               " | Valor: R$" + String.format("%.2f", valor);
     }
 }
-
-
-

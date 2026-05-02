@@ -61,13 +61,6 @@ public class Usuario {
         return senha;
     }
 
-    public void setSenha(String senha) {
-    if (senha != null && senha.length() >= 6) {
-        this.senha = senha;
-    } else {
-        System.out.println("Senha deve ter no mínimo 6 caracteres");
-    }
-}
 
     public int getIdade() {
         return idade;
@@ -116,6 +109,15 @@ public class Usuario {
     public void setCodigoVerificadorCartao(String codigoVerificadorCartao) {
         this.codigoVerificadorCartao = codigoVerificadorCartao;
     }
+
+    
+    public void setSenha(String senha) {
+    if (senha != null && senha.length() >= 6) {
+        this.senha = senha;
+    } else {
+        System.out.println("Senha deve ter no mínimo 6 caracteres");
+    }
+}
 
     @Override
     public String toString(){
