@@ -12,6 +12,12 @@ public class Bilhete {
    
 
     public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme,  String cadeiraComprada) {
+        if (cpf.length()!=11) {
+            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
+        }
+        if (valor>0){
+            throw new IllegalArgumentException("O valor deve ser maior que 0");
+        }
         this.user = user;
         this.cpf = cpf;
         this.sala = sala;
@@ -35,9 +41,6 @@ public class Bilhete {
     }
 
     public void setCpf(String cpf) {
-        if (cpf.length()!=11) {
-            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
-        }
         this.cpf = cpf;
     }
 
@@ -73,9 +76,6 @@ public class Bilhete {
     }
 
     public void setValor(double valor) {
-        if (valor<0){
-            throw new IllegalArgumentException("o valor deve ser maior que 0!");
-        }
         this.valor = valor;
     }
      public String getCadeiraComprada() {
