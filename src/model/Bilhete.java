@@ -1,7 +1,5 @@
 package model;
 
-import enums.Salas;
-
 public class Bilhete {
 
     private Usuario user;
@@ -11,7 +9,7 @@ public class Bilhete {
     private Filme filme;
     private double valor;
     private String cadeiraComprada;
-    //private Salas tipoSala;
+    private Sala tipoSala;
 
     public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme,  String cadeiraComprada) {
         this.user = user;
@@ -21,7 +19,7 @@ public class Bilhete {
         this.filme = filme;
         //this.tipoSala = tipoSala;
         this.cadeiraComprada = cadeiraComprada;
-        this.valor = 0;
+        this.valor = calcularValor();
     }
 
     // Calcula o valor baseado na idade do usuário e no multiplicador da sala
@@ -38,7 +36,7 @@ public class Bilhete {
         this.valor = valorBase * tipoSala.getMultiplicador();
     }*/
 
-   
+
 
     
 
@@ -100,6 +98,26 @@ public class Bilhete {
     public void setValor(double valor) {
         this.valor = valor;
     }
+     public String getCadeiraComprada() {
+        return cadeiraComprada;
+    }
+
+    public void setCadeiraComprada(String cadeiraComprada) {
+        this.cadeiraComprada = cadeiraComprada;
+    }
+     public Sala getTipoSala() {
+        return tipoSala;
+    }
+
+    public void setTipoSala(Sala tipoSala) {
+        this.tipoSala = tipoSala;
+    }
+
+    
+
+ 
+
+    
 
      
 
@@ -107,16 +125,12 @@ public class Bilhete {
     public String toString() {
         return "Bilhete | Filme: " + filme.getNome() +
                " | Sala: " + sala.getNome() +
-               " | Tipo: " + tipoSala.getTipo() +
+               //" | Tipo: " + tipoSala.getTipo() +
                " | Cadeira: " + cadeiraComprada +
                " | Valor: R$" + String.format("%.2f", valor);
     }
 
-    public String getCadeiraComprada() {
-        return cadeiraComprada;
-    }
+   
 
-    public void setCadeiraComprada(String cadeiraComprada) {
-        this.cadeiraComprada = cadeiraComprada;
-    }
+   
 }
