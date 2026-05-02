@@ -31,16 +31,13 @@ public class Bilhete {
     }
 
     public String getCpf() {
-        if (cpf.length()!=11) {
-            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
-        }
-        else{
             return cpf;
-
-        }
     }
 
     public void setCpf(String cpf) {
+        if (cpf.length()!=11) {
+            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
+        }
         this.cpf = cpf;
     }
 
@@ -69,15 +66,16 @@ public class Bilhete {
     }
 
     public double getValor() {
-        if (valor<0){
-            throw new IllegalArgumentException("o valor deve ser maior que 0!");
-        }
-        else{
+        
+    
         return valor;
-    }
+
     }
 
     public void setValor(double valor) {
+        if (valor<0){
+            throw new IllegalArgumentException("o valor deve ser maior que 0!");
+        }
         this.valor = valor;
     }
      public String getCadeiraComprada() {
