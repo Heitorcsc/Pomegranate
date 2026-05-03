@@ -53,6 +53,9 @@ public class Compra {
         this.cupom = cupom;
         this.valorTotal = valorTotal - (valorTotal * cupom.getDesconto());
     }
+    public void finalizarCompra() {
+    System.out.println("Compra finalizada | Total: R$" + String.format("%.2f", valorTotal));
+    }
 
     @Override
     public String toString() {
