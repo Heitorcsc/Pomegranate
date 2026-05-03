@@ -81,6 +81,21 @@ public class Filme {
       
         this.valor = valor;
     }
+    public double getNota() {
+    return nota;
+    }
+
+    public void setNota(double nota) {
+        this.nota = nota;
+    }
+
+    public int getQuantidadeCriticos() {
+        return quantidadeCriticos;
+    }
+
+    public void setQuantidadeCriticos(int quantidadeCriticos) {
+        this.quantidadeCriticos = quantidadeCriticos;
+    }
 
 
 
