@@ -7,23 +7,23 @@ public class Filme {
     private double duracao;
     private String sinopse;
     private double valor;
-    //private double nota;
-    //private int quantidadeCriticos;
-    //private Critica[] criticas;
+    private double nota;
+    private int quantidadeCriticos;
+    private Critica[] criticas;
 
-    //private static final int MAX_CRITICAS = 100;
+    private static final int MAX_CRITICAS = 100;
 
     public Filme(String nome, double duracao, String sinopse, double valor) {
         this.nome = nome;
         this.duracao = duracao;
         this.sinopse = sinopse;
         this.valor = valor;
-        //this.nota = 0.0;
-        //this.quantidadeCriticos = 0;
-        //this.criticas = new Critica[MAX_CRITICAS];
+        this.nota = 0.0;
+        this.quantidadeCriticos = 0;
+        this.criticas = new Critica[MAX_CRITICAS];
     }
 
-   /*  \*public void adicionarCritica(Critica critica) {
+    public void adicionarCritica(Critica critica) {
         for (int i = 0; i < criticas.length; i++) {
             if (criticas[i] == null) {
                 criticas[i] = critica;
@@ -31,7 +31,7 @@ public class Filme {
             }
         }
         System.out.println("Limite de críticas atingido.");
-    }*/
+    }
 
  
    
@@ -89,7 +89,7 @@ public class Filme {
         return "Filme: " + nome +
                " | Duração: " + duracao + " min" +
                " | Valor: R$" + valor +
-               //" | Nota: " + String.format("%.1f", nota) +
+               " | Nota: " + String.format("%.1f", nota) +
                " | Sinopse: " + sinopse;
     }
 }
