@@ -1,8 +1,7 @@
 package service;
 
-import java.util.ArrayList;
-import enums.CupomPromocional;
 import enums.Produtos;
+import java.util.ArrayList;
 import model.Bilhete;
 import model.Usuario;
 public class Compra {
@@ -39,7 +38,7 @@ public class Compra {
         return bilhetes;
     }
 
-    public ArrayList<String> getItens() {
+    public ArrayList<Produtos> getItens() {
         return itens;
     }
 
