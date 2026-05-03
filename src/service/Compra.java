@@ -1,13 +1,15 @@
 package service;
 
 import java.util.ArrayList;
+
+import enums.Produtos;
 import model.Bilhete;
 import model.Usuario;
 public class Compra {
 
     private Usuario usuario;
     private ArrayList<Bilhete> bilhetes = new ArrayList<>();
-    private ArrayList<String> itens = new ArrayList<>();
+    private ArrayList<Produtos> itens = new ArrayList<>();
     private double valorTotal;
 
     public Compra(Usuario usuario) {
@@ -20,8 +22,9 @@ public class Compra {
         this.valorTotal += bilhete.getValor();
     }
 
-    public void adicionarItem(String item) {
-        itens.add(item);
+    public void adicionarItem(Produtos item) {
+    itens.add(item);
+    this.valorTotal += item.getValor();
     }
 
     public Usuario getUsuario() {
