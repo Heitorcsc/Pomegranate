@@ -53,8 +53,22 @@ public class Compra {
         this.cupom = cupom;
         this.valorTotal = valorTotal - (valorTotal * cupom.getDesconto());
     }
+    
     public void finalizarCompra() {
     System.out.println("Compra finalizada | Total: R$" + String.format("%.2f", valorTotal));
+    }
+      
+    public void adicionarBilhete(Bilhete bilhete, CupomPromocional cupom) {
+        bilhetes.add(bilhete);
+        double valor = bilhete.getValor() - (bilhete.getValor() * cupom.getDesconto());
+        this.valorTotal += valor;
+    }
+
+    
+    public void adicionarItem(Produtos item, CupomPromocional cupom) {
+        itens.add(item);
+        double valor = item.getValor() - (item.getValor() * cupom.getDesconto());
+        this.valorTotal += valor;
     }
 
     @Override
