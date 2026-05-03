@@ -1,18 +1,54 @@
 package service;
+
 import java.util.ArrayList;
 import model.Bilhete;
 import model.Usuario;
-
 public class Compra {
-    private ArrayList <Bilhete> bilhetes = new ArrayList<> ();
-    private ArrayList <String> itens = new ArrayList<> ();
+
     private Usuario usuario;
-    private double valorDaCompra;
+    private ArrayList<Bilhete> bilhetes = new ArrayList<>();
+    private ArrayList<String> itens = new ArrayList<>();
+    private double valorTotal;
 
-
-    public void adicionarBilhete(Bilhete bilhete ){
-        bilhetes.add( bilhete);
-
+    public Compra(Usuario usuario) {
+        this.usuario = usuario;
+        this.valorTotal = 0;
     }
-    
+
+    public void adicionarBilhete(Bilhete bilhete) {
+        bilhetes.add(bilhete);
+        this.valorTotal += bilhete.getValor();
+    }
+
+    public void adicionarItem(String item) {
+        itens.add(item);
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
+    public ArrayList<Bilhete> getBilhetes() {
+        return bilhetes;
+    }
+
+    public ArrayList<String> getItens() {
+        return itens;
+    }
+
+    public double getValorTotal() {
+        return valorTotal;
+    }
+
+    @Override
+    public String toString() {
+        return "Compra | Usuario: " + usuario.getUser() +
+               " | Bilhetes: " + bilhetes.size() +
+               " | Itens: " + itens +
+               " | Total: R$" + String.format("%.2f", valorTotal);
+    }
 }
