@@ -1,5 +1,6 @@
 package service;
 
+import enums.CupomPromocional;
 import enums.Produtos;
 import java.util.ArrayList;
 import model.Bilhete;
@@ -44,6 +45,13 @@ public class Compra {
 
     public double getValorTotal() {
         return valorTotal;
+    }
+
+    private CupomPromocional cupom;
+
+    public void aplicarCupom(CupomPromocional cupom) {
+        this.cupom = cupom;
+        this.valorTotal = valorTotal - (valorTotal * cupom.getDesconto());
     }
 
     @Override
