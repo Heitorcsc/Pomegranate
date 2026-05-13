@@ -1,5 +1,7 @@
 package model;
 
+import enums.Salas;
+
 public class Bilhete {
 
     private Usuario user;
@@ -7,26 +9,23 @@ public class Bilhete {
     private Sala sala;
     private Sessao sessao;
     private Filme filme;
+    private Salas tipoSala;
     private double valor;
     private String cadeiraComprada;
-   
 
-    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme,  String cadeiraComprada) {
-        if (cpf.length()!=11) {
-            throw new IllegalArgumentException(" o CPF deve ter 11 digitos!");
-        }
-        if (valor>0){
-            throw new IllegalArgumentException("O valor deve ser maior que 0");
+    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme, Salas tipoSala, String cadeiraComprada) {
+        if (cpf.length() != 11) {
+            throw new IllegalArgumentException("O CPF deve ter 11 dígitos!");
         }
         this.user = user;
         this.cpf = cpf;
         this.sala = sala;
         this.sessao = sessao;
         this.filme = filme;
+        this.tipoSala = tipoSala;
         this.cadeiraComprada = cadeiraComprada;
-        this.valor = filme.getValor();
+        this.valor = filme.getValor() * tipoSala.getMultiplicador();
     }
-
 
     public Usuario getUser() {
         return user;
@@ -37,7 +36,7 @@ public class Bilhete {
     }
 
     public String getCpf() {
-            return cpf;
+        return cpf;
     }
 
     public void setCpf(String cpf) {
@@ -68,34 +67,36 @@ public class Bilhete {
         this.filme = filme;
     }
 
-    public double getValor() {
-        
-    
-        return valor;
+    public Salas getTipoSala() {
+        return tipoSala;
+    }
 
+    public void setTipoSala(Salas tipoSala) {
+        this.tipoSala = tipoSala;
+    }
+
+    public double getValor() {
+        return valor;
     }
 
     public void setValor(double valor) {
         this.valor = valor;
     }
-     public String getCadeiraComprada() {
+
+    public String getCadeiraComprada() {
         return cadeiraComprada;
     }
 
     public void setCadeiraComprada(String cadeiraComprada) {
         this.cadeiraComprada = cadeiraComprada;
     }
-    
 
     @Override
     public String toString() {
         return "Bilhete | Filme: " + filme.getNome() +
                " | Sala: " + sala.getNome() +
+               " | Tipo: " + tipoSala.getTipo() +
                " | Cadeira: " + cadeiraComprada +
                " | Valor: R$" + String.format("%.2f", valor);
     }
-
-   
-
-   
 }
