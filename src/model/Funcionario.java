@@ -20,7 +20,12 @@ public class Funcionario implements GerenciaFilmes {
     @Override
     public void incluirFilme(Filme filme){
         if (totalFilmes < catalogo.length) {
-            
+            catalogo[totalFilmes] = filme;
+            ++totalFilmes;
+            System.out.println("Filme incluido com sucesso!");
+        }
+        else {
+            System.out.println("Catálogo cheio!");
         }
 
     }
@@ -28,6 +33,20 @@ public class Funcionario implements GerenciaFilmes {
     
     @Override
     public void excluirFilme(String nome){
+        for(int i = 0; i < totalFilmes; i++ ) {
+            if (catalogo[i].getNome().equalsIgnoreCase(nome)) {
+                for(int j = i; j < totalFilmes - 1; j++){
+                    catalogo[j] = catalogo[j + 1];
+                }
+
+                catalogo[totalFilmes - 1] = null;
+                totalFilmes--;
+                System.out.println("Filme adicionado");
+                return;
+            }
+        }
+
+        System.out.println("Filmes não encontrado");
 
     }
 
