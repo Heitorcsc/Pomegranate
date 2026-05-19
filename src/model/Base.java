@@ -1,5 +1,5 @@
 public abstract class Base{
-    private String niome;
+    private String nome;
     private int idade;
     private String email;
 
