@@ -1,3 +1,4 @@
+package exception;
 public class VendasException extends Exception { 
 
     public static final String PASSOU_DA_HORA = "O horário de venda já passou.";
