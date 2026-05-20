@@ -4,6 +4,8 @@ public class Funcionario extends Base implements GerenciaFilmes {
     private double salario;
     private static Filme[] catalogo = new Filme[100];
     private static int totalFilmes = 0;
+    private static Usuario[] listaUsuarios = new Usuario[100];
+    private static int totalUsuarios = 0;
 
     public Funcionario(String nome, int idade, String email, double salario){
         super(nome, idade, email);
@@ -73,9 +75,36 @@ public class Funcionario extends Base implements GerenciaFilmes {
 
     }
 
-    public void adicionarUsuario(){}
+    
+    public void adicionarUsuario(Usuario usuario) {
+    
+    if (totalUsuarios < listaUsuarios.length) {
+        
+        listaUsuarios[totalUsuarios] = usuario;
+        
+        totalUsuarios++;
+        System.out.println("Administrador adicionou o usuário: " + usuario.getUser());
+    } else {
+        System.out.println("Erro: Limite de usuários atingido no sistema.");
+    }
+}
 
-    public void alterarUsuario(){}
     
+    public void alterarUsuario(Usuario usuario) {
     
+        for (int i = 0; i < totalUsuarios; i++) {
+            
+            if (listaUsuarios[i].getCpf().equals(usuario.getCpf())) {
+                
+                listaUsuarios[i] = usuario;
+                System.out.println("Administrador alterou o usuário com sucesso.");
+            } 
+            else {
+
+                System.out.println("Erro: Usuário não encontrado para alteração.");
+            }
+    }
+        
+    
+    }
 }
