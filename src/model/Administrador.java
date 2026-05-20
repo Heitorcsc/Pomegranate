@@ -4,10 +4,6 @@ public class Administrador extends Base implements GerenciaFilmes {
         private double salario;
     private int id;
 
-    
-    private static Filme[] catalogo = new Filme[100];
-    private static int totalFilmes = 0;
-
     public Administrador(String nome, int idade, String email, double salario, int id) {
         super(nome, idade, email);
         this.salario = salario;
@@ -44,43 +40,20 @@ public class Administrador extends Base implements GerenciaFilmes {
         System.out.println("Administrador excluiu o usuário: " + nome);
     }
 
+    
     @Override
     public void incluirFilme(Filme filme) {
-        if (totalFilmes < catalogo.length) {
-            catalogo[totalFilmes] = filme;
-            totalFilmes++;
-            System.out.println("Filme incluído com sucesso!");
-        } else {
-            System.out.println("Catálogo cheio!");
-        }
+        CatalogoFilmes.getInstancia().incluirFilme(filme);
     }
 
     @Override
     public void excluirFilme(String nome) {
-        for (int i = 0; i < totalFilmes; i++) {
-            if (catalogo[i].getNome().equalsIgnoreCase(nome)) {
-                for (int j = i; j < totalFilmes - 1; j++) {
-                    catalogo[j] = catalogo[j + 1];
-                }
-                catalogo[totalFilmes - 1] = null;
-                totalFilmes--;
-                System.out.println("Filme excluído com sucesso!");
-                return;
-            }
-        }
-        System.out.println("Filme não encontrado.");
+        CatalogoFilmes.getInstancia().excluirFilme(nome);
     }
 
     @Override
     public void alterarFilme(Filme filme) {
-        for (int i = 0; i < totalFilmes; i++) {
-            if (catalogo[i].getNome().equalsIgnoreCase(filme.getNome())) {
-                catalogo[i] = filme;
-                System.out.println("Filme alterado com sucesso!");
-                return;
-            }
-        }
-        System.out.println("Filme não encontrado.");
+        CatalogoFilmes.getInstancia().alterarFilme(filme);
     }
 
 }
