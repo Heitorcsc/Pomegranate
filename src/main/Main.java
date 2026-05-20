@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) {
 
    
-        Filme filme = new Filme("Inception", 148.0, "nception (bra/prt: A Origem)[3][2] é um filme estadunidense de 2010, dos gêneros ficção científica e ação, escrito, dirigido e produzido por Christopher Nolan. É estrelado por Leonardo DiCaprio, Elliot Page[nota 1] e Joseph Gordon-Levitt, além de Marion Cotillard, Ken Watanabe, Tom Hardy, Cillian Murphy, Dileep Rao, Tom Berenger e Michael Caine. DiCaprio faz o papel de Dom Cobb, um ladrão especializado em extrair informações do inconsciente dos seus alvos durante o sonho. Incapaz de visitar seus filhos, Cobb tem a chance de vê-los em troca de um último trabalho: fazer a inserção, plantar a origem de uma ideia na mente de um rival de seu cliente. fonte: Warner Bros", 20.0);
+        Filme filme = new Filme("Inception", 148.0, "Inception  é um filme estadunidense de 2010, dos gêneros ficção científica e ação, escrito, dirigido e produzido por Christopher Nolan. É estrelado por Leonardo DiCaprio, Elliot Page[nota 1] e Joseph Gordon-Levitt, além de Marion Cotillard, Ken Watanabe, Tom Hardy, Cillian Murphy, Dileep Rao, Tom Berenger e Michael Caine. DiCaprio faz o papel de Dom Cobb, um ladrão especializado em extrair informações do inconsciente dos seus alvos durante o sonho. Incapaz de visitar seus filhos, Cobb tem a chance de vê-los em troca de um último trabalho: fazer a inserção, plantar a origem de uma ideia na mente de um rival de seu cliente. fonte: Warner Bros", 20.0);
 
        
         Sessao sessao = new Sessao(filme, "20:00 - 22:00");
