@@ -1,5 +1,5 @@
 package model;
-import exception.CadeiraOculpadaException;
+import exception.CadeiraOcupadaException;
 
 public class Sessao {
     private Filme filme;
@@ -24,12 +24,12 @@ public class Sessao {
         }
     }
 
-    public boolean reservarCadeira(int linha, int coluna) throws CadeiraOculpadaException {
+    public boolean reservarCadeira(int linha, int coluna) throws CadeiraOcupadaException {
     if (cadeiras[linha][coluna]) {
         cadeiras[linha][coluna] = false;
         return true;
     } else {
-        throw new CadeiraOculpadaException("Cadeira já ocupada!");
+        throw new CadeiraOcupadaException("Cadeira já ocupada!");
     }
 }
 
