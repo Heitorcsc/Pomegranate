@@ -1,110 +1,77 @@
 package model;
 
+import enums.Salas;
+import exception.VendasException;
 
-public class Filme {
+public class Bilhete {
 
-    private String nome;
-    private double duracao;
-    private String sinopse;
+    private Usuario user;
+    private String cpf;
+    private Sala sala;
+    private Sessao sessao;
+    private Filme filme;
+    private Salas tipoSala;
     private double valor;
-    private double nota;
-    private int quantidadeCriticos;
-    private Critica[] criticas;
+    private String cadeiraComprada;
 
-    private static final int MAX_CRITICAS = 100;
-
-    public Filme(String nome, double duracao, String sinopse, double valor) {
-        this.nome = nome;
-        this.duracao = duracao;
-        this.sinopse = sinopse;
-        this.valor = valor;
-        this.nota = 0.0;
-        this.quantidadeCriticos = 0;
-        this.criticas = new Critica[MAX_CRITICAS];
-    }
-
-    public void adicionarCritica(Critica critica) {
-        for (int i = 0; i < criticas.length; i++) {
-            if (criticas[i] == null) {
-                criticas[i] = critica;
-                return;
-            }
+    public Bilhete(Usuario user, String cpf, Sala sala, Sessao sessao, Filme filme, Salas tipoSala, String cadeiraComprada) throws VendasException {
+        if (cpf.length() != 11) {
+            throw new IllegalArgumentException("O CPF deve ter 11 dígitos!");
         }
-        System.out.println("Limite de críticas atingido.");
+
+        // ✅ Erro 3 — filme não está em cartaz
+        if (!filme.isEmCartaz()) {
+            throw new VendasException(VendasException.FILME_NAO_CARTAZ);
+        }
+
+        // ✅ Erro 1 — horário já passou (compara string "HH:mm" lexicograficamente)
+        String agora = String.format("%02d:%02d",
+            java.time.LocalTime.now().getHour(),
+            java.time.LocalTime.now().getMinute());
+        if (sessao.getHorario().compareTo(agora) < 0) {
+            throw new VendasException(VendasException.PASSOU_DA_HORA);
+        }
+
+        this.user = user;
+        this.cpf = cpf;
+        this.sala = sala;
+        this.sessao = sessao;
+        this.filme = filme;
+        this.tipoSala = tipoSala;
+        this.cadeiraComprada = cadeiraComprada;
+        this.valor = filme.getValor() * tipoSala.getMultiplicador();
     }
 
- 
-   
+    public Usuario getUser() { return user; }
+    public void setUser(Usuario user) { this.user = user; }
 
-    public String getNome() {
-        return nome;
-    }
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    public Sala getSala() { return sala; }
+    public void setSala(Sala sala) { this.sala = sala; }
 
-    public double getDuracao() {
-        if (duracao<0){
-        throw new IllegalArgumentException("A duração de um filme deve ser maior que 0!"); // para nao usar o system.out + return 0 usar uma exception
-    }
-    else{
-        return duracao;
-    }
+    public Sessao getSessao() { return sessao; }
+    public void setSessao(Sessao sessao) { this.sessao = sessao; }
 
-    }
+    public Filme getFilme() { return filme; }
+    public void setFilme(Filme filme) { this.filme = filme; }
 
-    public void setDuracao(double duracao) {
-        this.duracao = duracao;
-    }
+    public Salas getTipoSala() { return tipoSala; }
+    public void setTipoSala(Salas tipoSala) { this.tipoSala = tipoSala; }
 
-    public String getSinopse() {
-        return sinopse;
-    }
+    public double getValor() { return valor; }
+    public void setValor(double valor) { this.valor = valor; }
 
-    public void setSinopse(String sinopse) {
-        this.sinopse = sinopse;
-    }
+    public String getCadeiraComprada() { return cadeiraComprada; }
+    public void setCadeiraComprada(String cadeiraComprada) { this.cadeiraComprada = cadeiraComprada; }
 
-    public double getValor() {
-          if (valor<0){
-           throw new IllegalArgumentException("o valor deve ser maior que 0!");
-
-
-          }
-          else {
-        return valor;
-    }
-    }
-
-    public void setValor(double valor) {
-      
-        this.valor = valor;
-    }
-    public double getNota() {
-    return nota;
-    }
-
-    public void setNota(double nota) {
-        this.nota = nota;
-    }
-
-    public int getQuantidadeCriticos() {
-        return quantidadeCriticos;
-    }
-
-    public void setQuantidadeCriticos(int quantidadeCriticos) {
-        this.quantidadeCriticos = quantidadeCriticos;
-    }
-
-
-
-     @Override
+    @Override
     public String toString() {
-        return "Filme: " + nome +
-               " | Duração: " + duracao + " min" +
-               " | Valor: R$" + valor +
-               " | Nota: " + String.format("%.1f", nota) +
-               " | Sinopse: " + sinopse;
+        return "Bilhete | Filme: " + filme.getNome() +
+               " | Sala: " + sala.getNome() +
+               " | Tipo: " + tipoSala.getTipo() +
+               " | Cadeira: " + cadeiraComprada +
+               " | Valor: R$" + String.format("%.2f", valor);
     }
 }

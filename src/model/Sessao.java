@@ -25,34 +25,22 @@ public class Sessao {
     }
 
     public boolean reservarCadeira(int linha, int coluna) throws CadeiraOcupadaException {
-    if (cadeiras[linha][coluna]) {
-        cadeiras[linha][coluna] = false;
-        return true;
-    } else {
-        throw new CadeiraOcupadaException("Cadeira já ocupada!");
-    }
-}
-
-    public Filme getFilme() {
-        return filme;
-    }
-    public void setFilme(Filme filme){
-        this.filme = filme;
+        if (cadeiras[linha][coluna]) {
+            cadeiras[linha][coluna] = false;
+            return true;
+        } else {
+            throw new CadeiraOcupadaException(); // ✅ sem parâmetro agora
+        }
     }
 
-    public String getHorario() {
-        return horario;
-    }
-    public void setHorario(String horario) {
-        this.horario = horario;
-    }
+    public Filme getFilme() { return filme; }
+    public void setFilme(Filme filme) { this.filme = filme; }
 
-    public boolean[][] getCadeiras() {
-        return cadeiras;
-    }
-    public void setCadeiras(boolean[][] cadeiras) {
-        this.cadeiras = cadeiras;
-    }
+    public String getHorario() { return horario; }
+    public void setHorario(String horario) { this.horario = horario; }
+
+    public boolean[][] getCadeiras() { return cadeiras; }
+    public void setCadeiras(boolean[][] cadeiras) { this.cadeiras = cadeiras; }
 
     @Override
     public String toString() {
