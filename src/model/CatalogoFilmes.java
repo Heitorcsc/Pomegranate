@@ -1,11 +1,16 @@
 package model;
-// essa é a nossa classe pra aplicar padroes de projeto Singleton que permite um acesso unico a instancia dos filmes ai aqui o adm e o funcionario acessam
+
+import java.io.*;
+
+// Singleton que permite acesso único à instância dos filmes
 public class CatalogoFilmes {
 
     private static CatalogoFilmes instancia;
 
     private Filme[] catalogo;
     private int totalFilmes;
+
+    private static final String ARQUIVO_FILMES = "filmes.txt";
 
     private CatalogoFilmes() {
         catalogo = new Filme[100];
@@ -23,6 +28,7 @@ public class CatalogoFilmes {
         if (totalFilmes < catalogo.length) {
             catalogo[totalFilmes] = filme;
             totalFilmes++;
+            salvarFilmes();
             System.out.println("Filme incluído com sucesso!");
         } else {
             System.out.println("Catálogo cheio!");
@@ -37,6 +43,7 @@ public class CatalogoFilmes {
                 }
                 catalogo[totalFilmes - 1] = null;
                 totalFilmes--;
+                salvarFilmes();
                 System.out.println("Filme excluído com sucesso!");
                 return;
             }
@@ -48,6 +55,7 @@ public class CatalogoFilmes {
         for (int i = 0; i < totalFilmes; i++) {
             if (catalogo[i].getNome().equalsIgnoreCase(filme.getNome())) {
                 catalogo[i] = filme;
+                salvarFilmes();
                 System.out.println("Filme alterado com sucesso!");
                 return;
             }
@@ -55,11 +63,18 @@ public class CatalogoFilmes {
         System.out.println("Filme não encontrado.");
     }
 
-    public Filme[] getCatalogo() {
-        return catalogo;
+    // ✅ Salva todos os filmes no arquivo
+    private void salvarFilmes() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ARQUIVO_FILMES))) {
+            for (int i = 0; i < totalFilmes; i++) {
+                writer.write(catalogo[i].toString());
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar filmes: " + e.getMessage());
+        }
     }
 
-    public int getTotalFilmes() {
-        return totalFilmes;
-    }
+    public Filme[] getCatalogo() { return catalogo; }
+    public int getTotalFilmes() { return totalFilmes; }
 }
